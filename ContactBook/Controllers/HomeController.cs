@@ -80,5 +80,46 @@ namespace ContactBook.Controllers
             _contactService.Delete(id);
             return RedirectToAction("Index");
         }
+
+        [HttpPost]
+        public IActionResult AddNote(int contactId, string noteName)
+        {
+            if (!string.IsNullOrWhiteSpace(noteName))
+            {
+                var newNote = new ContactBook.Entities.Note { Name = noteName, ContactId = contactId };
+                _contactService.AddNote(newNote);
+            }
+            return RedirectToAction("Edit", new { id = contactId });
+        }
+
+        [HttpPost]
+        public IActionResult DeleteNote(int noteId, int contactId)
+        {
+            _contactService.DeleteNote(noteId);
+            return RedirectToAction("Edit", new { id = contactId });
+        }
+
+        [HttpGet]
+        public IActionResult EditNote(int noteId, int contactId)
+        {
+            var note = _contactService.GetNoteById(noteId);
+            if (note == null) return RedirectToAction("Edit", new { id = contactId });
+            return View(note);
+        }
+
+        [HttpPost]
+        public IActionResult EditNote(int noteId, int contactId, string noteName)
+        {
+            if (!string.IsNullOrWhiteSpace(noteName))
+            {
+                var note = _contactService.GetNoteById(noteId);
+                if (note != null)
+                {
+                    note.Name = noteName;
+                    _contactService.UpdateNote(note);
+                }
+            }
+            return RedirectToAction("Edit", new { id = contactId });
+        }
     }
 }

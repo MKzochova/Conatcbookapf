@@ -1,8 +1,12 @@
 ﻿namespace ContactBook.Entities
 {
-    public class ContactNote
+    public class Note
     {
         public int Id { get; set; }
-        public string Note { get; set; }
+        public string Name { get; set; }
+
+        public int ContactId { get; set; }
+
+        public Contact?Contact { get; set; }
     }
 }

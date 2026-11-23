@@ -1,5 +1,6 @@
 ﻿using ContactBook.Entities;
 using ContactBook.Interface;
+using Microsoft.EntityFrameworkCore;
 
 namespace ContactBook.Service
 {
@@ -48,7 +49,9 @@ namespace ContactBook.Service
 
         public Contact GetById(int id)
         {
-            var book = _context.Contacts.FirstOrDefault(x => x.Id == id);
+            var book = _context.Contacts
+                .Include(c => c.Notes)
+                .FirstOrDefault(x => x.Id == id);
 
             if (book == null)
             {
@@ -75,6 +78,33 @@ namespace ContactBook.Service
             _context.Contacts.Update(entity);
             _context.SaveChanges();
             return entity;
+        }
+
+        public void AddNote(Note note)
+        {
+            _context.Notes.Add(note);
+            _context.SaveChanges();
+        }
+
+        public void DeleteNote(int noteId)
+        {
+            var note = _context.Notes.FirstOrDefault(n => n.Id == noteId);
+            if (note != null)
+            {
+                _context.Notes.Remove(note);
+                _context.SaveChanges();
+            }
+        }
+
+        public Note GetNoteById(int noteId)
+        {
+            return _context.Notes.FirstOrDefault(n => n.Id == noteId);
+        }
+
+        public void UpdateNote(Note note)
+        {
+            _context.Notes.Update(note);
+            _context.SaveChanges();
         }
     }
 }

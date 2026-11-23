@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Upraviť poznámku";
+}
+@model ContactBook.Entities.Note
+
+<h2>Upraviť poznámku</h2>
+
+<form action="/Home/EditNote" method="post">
+    <input type="hidden" name="noteId" value="@Model.Id" />
+    <input type="hidden" name="contactId" value="@Model.ContactId" />
+
+    <div>
+        <label>Text poznámky:</label>
+        <input type="text" name="noteName" value="@Model.Name" required />
+    </div>
+    <br />
+    <button type="submit">Ulozit zmeny</button>
+    <a href="/Home/Edit/@Model.ContactId">Zrusit</a>
+</form>

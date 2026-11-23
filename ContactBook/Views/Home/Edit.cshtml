@@ -28,3 +28,28 @@
     <button type="submit">Uložiť zmeny</button>
     <a href="/">Zrušiť</a>
 </form>
+
+<hr />
+<h3>Poznámky</h3>
+
+<form action="/Home/AddNote" method="post" style="margin-bottom: 20px;">
+    <input type="hidden" name="contactId" value="@Model.Id" />
+    <input type="text" name="noteName" placeholder="Nová poznámka..." required />
+    <button type="submit">Pridať poznámku</button>
+</form>
+
+<ul>
+    @foreach (var note in Model.Notes)
+    {
+        <li style="margin-bottom: 10px;">
+            @note.Name
+            <a href="/Home/EditNote?noteId=@note.Id&contactId=@Model.Id" style="color: blue; margin-left: 10px;">Upraviť</a>
+
+            <form action="/Home/DeleteNote" method="post" style="display:inline; margin-left: 10px;">
+                <input type="hidden" name="noteId" value="@note.Id" />
+                <input type="hidden" name="contactId" value="@Model.Id" />
+                <button type="submit" style="color: red; border: none; background: none; cursor: pointer;">Vymazať</button>
+            </form>
+        </li>
+    }
+</ul>

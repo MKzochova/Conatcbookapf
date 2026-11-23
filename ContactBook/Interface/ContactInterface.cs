@@ -9,5 +9,10 @@ namespace ContactBook.Interface
         Contact Add(Contact contact);
         Contact Update(Contact contact);
         bool Delete(int id);
+
+        void AddNote(Note note);
+        void DeleteNote(int noteId);
+        Note GetNoteById(int noteId);
+        void UpdateNote(Note note);
     }
 }

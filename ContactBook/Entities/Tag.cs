@@ -1,8 +1,10 @@
 ﻿namespace ContactBook.Entities
 {
-    public class ContactTag
+    public class Tag
     {
         public int Id { get; set; }
-        public string TagName { get; set; }
+        public string Name { get; set; } = string.Empty;
+
+        public List<ContactTag> ContactTags { get; set; } 
     }
 }
