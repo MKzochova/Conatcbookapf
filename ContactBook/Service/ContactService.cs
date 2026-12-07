@@ -1,20 +1,22 @@
 ﻿using ContactBook.Entities;
-using ContactBook.Interface;
+using ContactBook.Interface.Repositories;
+using ContactBook.Interface.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace ContactBook.Service
 {
     public class ContactService : IContactService
     {
-        private readonly AppDbContext _context;
+        private readonly IContactRepository _contactRepository;
 
-        public ContactService(AppDbContext context)
+        public ContactService(AppDbContext context, IContactRepository contactRepository)
         {
-            _context = context;
+            _contactRepository = contactRepository;
         }
 
         public Contact Add(Contact contact)
         {
+
             var book = new Contact();
             book.FirstName = contact.FirstName;
             book.LastName = contact.LastName;
@@ -22,33 +24,31 @@ namespace ContactBook.Service
             book.Phone = contact.Phone;
             book.FullName = contact.FirstName + " " + contact.LastName;
 
-            _context.Contacts.Add(book);
-            _context.SaveChanges();
+            _contactRepository.Add(book);
 
-            return book;
+            return contact;
         }
 
         public bool Delete(int id)
         {
-            var entity = _context.Contacts.FirstOrDefault(x => x.Id == id);
-            if (entity == null)
+            var entity = _contactRepository.GetById(id);
+            if (entity != null)
             {
-                return false;
+                _contactRepository.Delete(entity);
+                return true;
             }
-
-            _context.Contacts.Remove(entity);
-            _context.SaveChanges();
-            return true;
+            return false;
         }
 
         public List<Contact> GetAll()
         {
-            var contacts = _context.Contacts.ToList();
+            var contacts = _contactRepository.GetAll();
             return contacts;
         }
 
         public Contact GetById(int id)
         {
+            /*
             var book = _context.Contacts
                 .Include(c => c.Notes)
                 .FirstOrDefault(x => x.Id == id);
@@ -58,26 +58,26 @@ namespace ContactBook.Service
                 return new Contact();
             }
             return book;
+            */
+
         }
 
         public Contact Update(Contact contact)
         {
-            var entity = _context.Contacts.FirstOrDefault(x => x.Id == contact.Id);
+            var entity = _contactRepository.GetById(contact.Id);
 
             if (entity == null)
             {
-                return new Contact();
+                entity.FirstName = contact.FirstName;
+                entity.LastName = contact.LastName;
+                entity.Email = contact.Email;
+                entity.Phone = contact.Phone;
+                entity.FullName = contact.FirstName + " " + contact.LastName;
+
+                _contactRepository.Update(entity);
             }
 
-            entity.FirstName = contact.FirstName;
-            entity.LastName = contact.LastName;
-            entity.Email = contact.Email;
-            entity.Phone = contact.Phone;
-            entity.FullName = contact.FirstName + " " + contact.LastName;
-
-            _context.Contacts.Update(entity);
-            _context.SaveChanges();
-            return entity;
+            return contact ;
         }
 
         public void AddNote(Note note)

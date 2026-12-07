@@ -1,6 +1,6 @@
 ﻿using ContactBook.Entities;
 
-namespace ContactBook.Interface
+namespace ContactBook.Interface.Services
 {
     public interface IContactService
     {
